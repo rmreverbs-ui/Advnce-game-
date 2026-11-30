@@ -244,7 +244,7 @@ func _on_slime_stomped(pts: int) -> void:
 	hud.update_stats(coins, stars, score)
 
 func _on_level_completed() -> void:
-	var final_score := score + player.hearts * 50 + 200
+	var final_score: int = score + player.hearts * 50 + 200
 	var rating := clampi(stars, 1, 3)
 	GameManager.record_level_complete(GameManager.current_level, rating, final_score, coins)
 	get_tree().paused = true
