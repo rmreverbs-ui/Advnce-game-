@@ -75,6 +75,12 @@ jobs:
           # Godot 4.4+ uses a versioned file name; keep a copy so a version bump still works
           cp "$HOME/.config/godot/editor_settings-4.tres" "$HOME/.config/godot/editor_settings-${GODOT_VERSION}.tres"
 
+      - name: Fix export preset (SDK overrides need Gradle build)
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          sed -i 's|^gradle_build/min_sdk=.*|gradle_build/min_sdk=""|; s|^gradle_build/target_sdk=.*|gradle_build/target_sdk=""|' export_presets.cfg
+          grep -n "min_sdk\|target_sdk" export_presets.cfg
+
       - name: Import project resources
         working-directory: ${{ env.PROJECT_DIR }}
         run: godot --headless --import || true   # first import sometimes exits non-zero; export below is the real check
