@@ -1,0 +1,237 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/level_controller.gd" id="1_lvl"]
+[ext_resource type="Script" path="res://scripts/parallax_forest.gd" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="3_hud"]
+
+[node name="GameLevel" type="Node2D"]
+script = ExtResource("1_lvl")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.35, 0.2)
+
+[node name="ParallaxForest" type="Node2D" parent="ParallaxBackground/ParallaxLayer"]
+script = ExtResource("2_bg")
+
+[node name="WorldContainer" type="Node2D" parent="."]
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
+
+[node name="TopBar" type="HBoxContainer" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = 66.0
+theme_override_constants/separation = 16
+
+[node name="HeartsLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "♥ ♥ ♥"
+
+[node name="LevelLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Lv.1 Sunny Glade"
+
+[node name="StatsLabel" type="Label" parent="HUD/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Coins: 0 | Stars: 0/3 | Score: 0"
+
+[node name="PauseButton" type="Button" parent="HUD/TopBar"]
+custom_minimum_size = Vector2(96, 48)
+layout_mode = 2
+text = "Pause"
+
+[node name="PowerUpBar" type="HBoxContainer" parent="HUD"]
+offset_left = 20.0
+offset_top = 74.0
+offset_right = 460.0
+offset_bottom = 122.0
+theme_override_constants/separation = 10
+
+[node name="ShieldButton" type="Button" parent="HUD/PowerUpBar"]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+text = "Shield"
+
+[node name="BootsButton" type="Button" parent="HUD/PowerUpBar"]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+text = "Boots"
+
+[node name="MagnetButton" type="Button" parent="HUD/PowerUpBar"]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+text = "Magnet"
+
+[node name="TouchControls" type="Control" parent="HUD"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="LeftButton" type="Button" parent="HUD/TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -124.0
+offset_right = 128.0
+offset_bottom = -28.0
+theme_override_font_sizes/font_size = 28
+text = "◀"
+
+[node name="RightButton" type="Button" parent="HUD/TouchControls"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 148.0
+offset_top = -124.0
+offset_right = 248.0
+offset_bottom = -28.0
+theme_override_font_sizes/font_size = 28
+text = "▶"
+
+[node name="JumpButton" type="Button" parent="HUD/TouchControls"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -138.0
+offset_top = -134.0
+offset_right = -28.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 24
+text = "JUMP"
+
+[node name="PauseOverlay" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -160.0
+offset_right = 180.0
+offset_bottom = 160.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/PauseOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/PauseOverlay/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Adventure Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Restart Level"
+
+[node name="LevelsButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Select Level"
+
+[node name="MenuButton" type="Button" parent="HUD/PauseOverlay/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="CompleteOverlay" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -150.0
+offset_right = 190.0
+offset_bottom = 150.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/CompleteOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/CompleteOverlay/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Level Complete!"
+horizontal_alignment = 1
+
+[node name="InfoLabel" type="Label" parent="HUD/CompleteOverlay/VBox"]
+layout_mode = 2
+text = "Stars: 3/3"
+horizontal_alignment = 1
+
+[node name="NextButton" type="Button" parent="HUD/CompleteOverlay/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Next Level"
+
+[node name="ReplayButton" type="Button" parent="HUD/CompleteOverlay/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Replay"
+
+[node name="LevelsButton" type="Button" parent="HUD/CompleteOverlay/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Select Level"
+
+[node name="GameOverOverlay" type="PanelContainer" parent="HUD"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -130.0
+offset_right = 180.0
+offset_bottom = 130.0
+
+[node name="VBox" type="VBoxContainer" parent="HUD/GameOverOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="HUD/GameOverOverlay/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "Out of Hearts!"
+horizontal_alignment = 1
+
+[node name="RetryButton" type="Button" parent="HUD/GameOverOverlay/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Retry Level"
+
+[node name="LevelsButton" type="Button" parent="HUD/GameOverOverlay/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Select Level"

@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/slime_enemy.gd" id="1_slime"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s1"]
+size = Vector2(42, 30)
+
+[node name="SlimeEnemy" type="Area2D"]
+script = ExtResource("1_slime")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_s1")

@@ -1,0 +1,104 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_mm"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mm")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09, 0.36, 0.22, 1)
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Card" type="PanelContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(520, 360)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Title" type="Label" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "MATHRA ADVENTURE"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="CenterBox/Card/VBox"]
+layout_mode = 2
+text = "Stars: 0/30 | Coins: 0"
+horizontal_alignment = 1
+
+[node name="PlayButton" type="Button" parent="CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Play Adventure"
+
+[node name="DailyButton" type="Button" parent="CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Daily Gift"
+
+[node name="LevelsButton" type="Button" parent="CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Select Level"
+
+[node name="SettingsButton" type="Button" parent="CenterBox/Card/VBox"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Settings"
+
+[node name="DailyPopup" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -150.0
+offset_right = 240.0
+offset_bottom = 150.0
+
+[node name="VBox" type="VBoxContainer" parent="DailyPopup"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Title" type="Label" parent="DailyPopup/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Daily Forest Gift"
+horizontal_alignment = 1
+
+[node name="InfoLabel" type="Label" parent="DailyPopup/VBox"]
+layout_mode = 2
+text = "Day 1 Reward Ready!"
+horizontal_alignment = 1
+
+[node name="ClaimButton" type="Button" parent="DailyPopup/VBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Claim Reward"
+
+[node name="CloseButton" type="Button" parent="DailyPopup/VBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Close"
